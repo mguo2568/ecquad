@@ -166,8 +166,6 @@ For a given value of the response variable, the value of the intercept impacts h
 ```{r}
 cov2cor(vcov(lm1))
 ```
-
-What did the AI get right or wrong, and how would you have caught it without the R original?
 AI got 14 values right and 17 values wrong (i.e. with a difference (distance) greater than 0.05 to the true values of y1). It was having some hard time reading points on the y axis. Without R original, I would read the values from the grid paper myself and see if there are large discrepancies between my table and AI's table. 
 
 ------------------------------------------------------------------------
