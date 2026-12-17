@@ -151,13 +151,24 @@ Based on the output, we can see that the simulated standard deviation of each es
 ## 7. Reflection
 
 Write 150-300 words (see the assignment).
-Did your intervals cover the true coefficients?
-Would you expect them to every time?
-Which step added the most error: rounding, plotting, or transcription?
-Use your compare_datasets() numbers.
-Look at cov2cor(vcov(fit)).
+
+The intervals for b0 and b2 cover the true coefficients, while the interval for b1 does not cover the true coefficient.
+I would not expect them to cover every time, since with the alpha significance level of 0.05, the random interval would miss the true parameter for about 5% of the times.\
+Rounding did not add much error, since the coefficients from the regression model with y and y1 are essentially the same.
+Based on the output of the compare_datasets function, 17 values differ by more than 0.05, the largest absolute difference is 2.3, and the RMSE is about 0.52.
+This shows that the process of using AI to read the values on the grid paper generated relatively large error.\
 Which estimates are strongly correlated, and why?
+The intercept has strong negative correlation with the quadratic term.
+The linear term has moderate positive correlation with the quadratic term.
+The quadratic term is constructed from the linear term, so it makes sense that they have some correlation.
+For a given value of the response variable, the value of the intercept impacts how large or how small the quadratic term needs to be in order to reach the expected value of the reponse variable.
+
+```{r}
+cov2cor(vcov(lm1))
+```
+
 What did the AI get right or wrong, and how would you have caught it without the R original?
+AI got 14 values right and 17 values wrong (i.e. with a difference (distance) greater than 0.05 to the true values of y1). It was having some hard time reading points on the y axis. Without R original, I would read the values from the grid paper myself and see if there are large discrepancies between my table and AI's table. 
 
 ------------------------------------------------------------------------
 
