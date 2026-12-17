@@ -160,3 +160,6 @@ To make that checkable:
 - The photo must show handwritten axes, points, and the fitted curve on real graph paper.
 - The vignette ends with a short "AI use" section stating which tool read your photo, the final prompt, and whether you used any other AI help.
 
+  <!-- badges: start -->
+  [![R-CMD-check](https://github.com/mguo2568/ecquad/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mguo2568/ecquad/actions/workflows/R-CMD-check.yaml)
+  <!-- badges: end -->

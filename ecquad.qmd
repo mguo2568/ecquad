@@ -1,0 +1,35 @@
+---
+title: "ECQUAD"
+author: "Annie Guo"
+format: html
+editor: visual
+---
+
+```{r}
+#usethis::create_from_github("vjcitn/ecquad", destdir = "~")
+#usethis::use_github_action("check-standard")
+#devtools::document(); devtools::check(); #devtools::build_vignettes()
+```
+
+### Design. Choose three non-zero coefficients (b0, b1, b2) and use the 30 x values from the grid seq(-7.5, 7, by = 0.5). Run check_design() (next section) and fix anything it warns about.
+
+```{r}
+library(testthat)
+library(knitr)
+library(rmarkdown)
+
+b0 = 3
+b1 = 0.8
+b2 = 0.2
+
+x <- seq(-7.5, 7, by = 0.5)
+# q1 = function(x) 2*(x**2) + 3*x + 5
+y <- q1(x)
+```
+
+```{r}
+beta <- c(3, 0.8, 0.2)
+check_design(beta, x, sigma = 2.05, ylim = c(0, 22))
+```
+
+AI use: The AI model used is the OpenAI GPT-6 Luna in the Harvard Sandbox. Prompts: 
