@@ -9,11 +9,11 @@
 Code and vignette for the BST 260 extra credit problem.
 }
 \author{
-\strong{Maintainer}: Given Family \email{you@example.edu}
+\strong{Maintainer}: Annie Guo \email{mguo1@hsph.harvard.edu}
 
 Authors:
 \itemize{
-  \item Given Family \email{you@example.edu}
+  \item Annie Guo \email{mguo1@hsph.harvard.edu}
 }
 
 }

@@ -4,15 +4,24 @@ author: "Your Name"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
+  %\VignetteEncoding{UTF-8}
   %\VignetteIndexEntry{Extra credit: fitting a quadratic to hand-plotted data}
   %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
+editor_options: 
+  markdown: 
+    wrap: sentence
 ---
 
 ```{r setup, include = FALSE}
+library(testthat)
+library(knitr)
+library(rmarkdown)
+devtools::document()
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4.5)
 library(ecquad)
 ```
+
+------------------------------------------------------------------------
 
 ## 1. Design
 
@@ -23,11 +32,14 @@ sigma <- 2.05                         # nn are digits of month of birth 05 = May
 seed  <- 0504                    # use your birthday [mmdd]
 chk <- check_design(beta, x, sigma, ylim = c(0, 22))
 ```
+
 ```{r}
 q1 = function(x) 0.2*(x**2) + 0.8*x + 3
 y <- q1(x)
 y
 ```
+
+------------------------------------------------------------------------
 
 ## 2. Simulate
 
@@ -35,6 +47,8 @@ y
 dat <- simulate_quad(beta, x, sigma, seed)
 knitr::kable(dat[, c("x", "y1")])   # the 30 (x, y) pairs to plot by hand
 ```
+
+------------------------------------------------------------------------
 
 ## 3. Data entry
 
@@ -47,7 +61,10 @@ ai <- read.csv(system.file("extdata", "ai.csv", package = "ecquad"))
 paper <- data.frame(x = ai$x, y = ai$y)   # placeholder: replace with your import
 compare_datasets(data.frame(x = dat$x, y = dat$y1), paper)
 ```
-17 values differ by more than 0.05, the largest absolute difference is 2.3, and the RMSE is about 0.52. 
+
+17 values differ by more than 0.05, the largest absolute difference is 2.3, and the RMSE is about 0.52.
+
+------------------------------------------------------------------------
 
 ## 4. Fit
 
@@ -66,6 +83,47 @@ colnames(comp_table) <- c("term", "estimate", "se", "lower", "upper", "truth/ass
 comp_table
 ```
 
+```{r}
+design_X <- matrix(c(
+  1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+  x, x**2), 
+  30, 3, byrow = FALSE)
+design_X
+```
+
+```{r}
+#install.packages("lava")
+library(lava)
+covar_matrix <- 1.9840330^2 * Inverse((t(design_X)%*%design_X))
+covar_matrix
+```
+
+```{r}
+sqrt(covar_matrix[1,1])
+sqrt(covar_matrix[2,2])
+sqrt(covar_matrix[3,3])
+```
+
+```{r}
+lm1 <- lm(dat[,"y1"] ~ x + I(x^2), data = dat)
+summary(lm1)
+```
+
+The square roots of the diagonal elements approximately equal the standard errors from the model summary output.
+
+```{r}
+lm2 <- lm(dat[,"y"] ~ x + I(x^2), data = dat)
+summary(lm2)
+```
+
+Parameter estimates with y1: 4.04, 0.62, 0.17.
+Parameter estimates with y: 4.03, 0.62, 0.17.
+SE estimates with y1: 0.55, 0.09, 0.02.
+SE estimates with y: 0.55, 0.09, 0.02.
+The estimates or standard errors did not really change in the first two decimals.
+
+------------------------------------------------------------------------
+
 ## 5. Overlay
 
 ```{r overlay}
@@ -73,14 +131,40 @@ plot_overlay(transform(paper, y1 = y), res$fit, beta)
 curve_table(res$fit, seq(-7, 7, by = 1))   # draw these points on your paper
 ```
 
+```{r}
+# residual plots
+plot(lm1)
+```
+
+------------------------------------------------------------------------
+
 ## 6. Do the standard errors mean what we say?
 
 ```{r mc, cache = TRUE}
 knitr::kable(mc_check(beta, x, sigma, nrep = 1000), digits = 3)
 ```
 
+Based on the output, we can see that the simulated standard deviation of each estimate is close to the average reported standard error, and about 95% of intervals cover the truth.
+
+------------------------------------------------------------------------
+
 ## 7. Reflection
 
 Write 150-300 words (see the assignment).
+Did your intervals cover the true coefficients?
+Would you expect them to every time?
+Which step added the most error: rounding, plotting, or transcription?
+Use your compare_datasets() numbers.
+Look at cov2cor(vcov(fit)).
+Which estimates are strongly correlated, and why?
+What did the AI get right or wrong, and how would you have caught it without the R original?
 
-AI use: Option B: I used the OpenAI GPT-6 Luna in the Harvard Sandbox. The prompt was: "This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: {-7.5, -7.0, -6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0}, read the y coordinate of the plotted point to the nearest 0.1 and return a CSV with columns x and y. If a point is missing or ambiguous, put NA. can you return a CSV file with columns x and y (it initially returned a response, not a file). This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: {-7.5, -7.0, -6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0}, read the y coordinate of the plotted point to the nearest 0.1 and return a CSV file with columns x and y. try the best you can with reading; do not put NA (no data point is missing)."
+------------------------------------------------------------------------
+
+AI use: Option B: I used the OpenAI GPT-6 Luna in the Harvard Sandbox.
+The prompt was: "This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: {-7.5, -7.0, -6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0}, read the y coordinate of the plotted point to the nearest 0.1 and return a CSV with columns x and y. If a point is missing or ambiguous, put NA. can you return a CSV file with columns x and y (it initially returned a response, not a file). This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: {-7.5, -7.0, -6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0}, read the y coordinate of the plotted point to the nearest 0.1 and return a CSV file with columns x and y. try the best you can with reading; do not put NA (no data point is missing)."
+
+```{r}
+#devtools::check()
+#devtools::build_vignettes()
+```
