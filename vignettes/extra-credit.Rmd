@@ -17,7 +17,7 @@ library(ecquad)
 ## 1. Design
 
 ```{r design}
-beta  <- c(2, -0.8, 0.2)           # REPLACE WITH YOUR non-zero coefficients
+beta  <- c(3, 0.8, 0.2)           # REPLACE WITH YOUR non-zero coefficients
 x     <- seq(-7.5, 7, by = 0.5)    # 30 x values (a grid is easier to plot)
 sigma <- 2.05                         # nn are digits of month of birth 05 = May
 seed  <- 0504                    # use your birthday [mmdd]
