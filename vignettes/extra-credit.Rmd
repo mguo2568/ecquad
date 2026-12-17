@@ -111,6 +111,31 @@ summary(lm1)
 
 The square roots of the diagonal elements approximately equal the standard errors from the model summary output.
 
+
+```{r}
+# residual plots
+plot(lm1)
+```
+
+------------------------------------------------------------------------
+
+## 5. Overlay
+
+```{r overlay}
+plot_overlay(transform(paper, y1 = y), res$fit, beta)
+curve_table(res$fit, seq(-7, 7, by = 1))   # draw these points on your paper
+```
+
+------------------------------------------------------------------------
+
+## 6. Do the standard errors mean what we say?
+
+```{r mc, cache = TRUE}
+knitr::kable(mc_check(beta, x, sigma, nrep = 1000), digits = 3)
+```
+
+Based on the output, we can see that the simulated standard deviation of each estimate is close to the average reported standard error, and about 95% of intervals cover the truth.
+
 ```{r}
 lm2 <- lm(dat[,"y"] ~ x + I(x^2), data = dat)
 summary(lm2)
@@ -124,33 +149,7 @@ The estimates or standard errors did not really change in the first two decimals
 
 ------------------------------------------------------------------------
 
-## 5. Overlay
-
-```{r overlay}
-plot_overlay(transform(paper, y1 = y), res$fit, beta)
-curve_table(res$fit, seq(-7, 7, by = 1))   # draw these points on your paper
-```
-
-```{r}
-# residual plots
-plot(lm1)
-```
-
-------------------------------------------------------------------------
-
-## 6. Do the standard errors mean what we say?
-
-```{r mc, cache = TRUE}
-knitr::kable(mc_check(beta, x, sigma, nrep = 1000), digits = 3)
-```
-
-Based on the output, we can see that the simulated standard deviation of each estimate is close to the average reported standard error, and about 95% of intervals cover the truth.
-
-------------------------------------------------------------------------
-
 ## 7. Reflection
-
-Write 150-300 words (see the assignment).
 
 The intervals for b0 and b2 cover the true coefficients, while the interval for b1 does not cover the true coefficient.
 I would not expect them to cover every time, since with the alpha significance level of 0.05, the random interval would miss the true parameter for about 5% of the times.\
