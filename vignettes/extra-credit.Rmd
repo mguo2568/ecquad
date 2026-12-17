@@ -57,6 +57,15 @@ knitr::kable(res$table, digits = 3)
 res$sigma_hat
 ```
 
+```{r}
+comp_table <- res$table
+comp_table["4", "term"] = "sigma"
+comp_table["4", "estimate"] = 1.984033
+comp_table["4", "truth"] = 2.05
+colnames(comp_table) <- c("term", "estimate", "se", "lower", "upper", "truth/assigned", "covered")
+comp_table
+```
+
 ## 5. Overlay
 
 ```{r overlay}
