@@ -41,11 +41,13 @@ knitr::kable(dat[, c("x", "y1")])   # the 30 (x, y) pairs to plot by hand
 ```{r import}
 ## Option A: typed by hand from your paper
 ## paper <- read.csv(system.file("extdata", "typed.csv", package = "ecquad"))
+
 ## Option B: transcribed by an AI from your photo (record the tool and prompt)
 ai <- read.csv(system.file("extdata", "ai.csv", package = "ecquad"))
-paper <- data.frame(x = dat$x, y = dat$y1)   # placeholder: replace with your import
+paper <- data.frame(x = ai$x, y = ai$y)   # placeholder: replace with your import
 compare_datasets(data.frame(x = dat$x, y = dat$y1), paper)
 ```
+17 values differ by more than 0.05, the largest absolute difference is 2.3, and the RMSE is about 0.52. 
 
 ## 4. Fit
 
@@ -72,4 +74,4 @@ knitr::kable(mc_check(beta, x, sigma, nrep = 1000), digits = 3)
 
 Write 150-300 words (see the assignment).
 
-AI use: Option B: I used the OpenAI GPT-6 Luna in the Harvard Sandbox. The prompt was: "This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: {-7.5, -7.0, -6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0}, read the y coordinate of the plotted point to the nearest 0.1 and return a CSV with columns x and y. If a point is missing or ambiguous, put NA. can you return a CSV file with columns x and y (it initially returned a response, not a file)"
+AI use: Option B: I used the OpenAI GPT-6 Luna in the Harvard Sandbox. The prompt was: "This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: {-7.5, -7.0, -6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0}, read the y coordinate of the plotted point to the nearest 0.1 and return a CSV with columns x and y. If a point is missing or ambiguous, put NA. can you return a CSV file with columns x and y (it initially returned a response, not a file). This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: {-7.5, -7.0, -6.5, -6.0, -5.5, -5.0, -4.5, -4.0, -3.5, -3.0, -2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0}, read the y coordinate of the plotted point to the nearest 0.1 and return a CSV file with columns x and y. try the best you can with reading; do not put NA (no data point is missing)."
