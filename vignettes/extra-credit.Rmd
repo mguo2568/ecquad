@@ -16,7 +16,7 @@ editor_options:
 library(testthat)
 library(knitr)
 library(rmarkdown)
-devtools::document()
+#devtools::document()
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4.5)
 library(ecquad)
 ```
@@ -93,8 +93,10 @@ design_X
 
 ```{r}
 #install.packages("lava")
-library(lava)
-covar_matrix <- 1.9840330^2 * Inverse((t(design_X)%*%design_X))
+#library(lava)
+#covar_matrix <- 1.9840330^2 * Inverse((t(design_X)%*%design_X)); this is my original code, which works in R; but it cannot knit / pass the devtools check function under the package provided in the end, so I followed AI's suggestion and changed into the following functions (was allowed to use AI to fix errors with the final checks / knitting / building process)
+
+covar_matrix <- 1.9840330^2 * solve(crossprod(design_X))
 covar_matrix
 ```
 
